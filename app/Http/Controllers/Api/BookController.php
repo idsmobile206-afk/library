@@ -21,9 +21,21 @@ class BookController extends Controller
      */
     public function store(Request $request)
     {
-        $book = Book::create($request->all());
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'author' => 'required|string|max:255',
+            'category' => 'required|string|max:255',
+            'published_year' => 'required|integer|',
+            'price' => 'required|numeric|min:0',
+            'quantity' => 'required|integer|min:0',
+        ]);
 
-        return response()->json($book, 201);
+        $book = Book::create($validated);
+
+        return response()->json([
+            'message' => 'Book created successfully',
+            'data' => $book,
+        ], 201);
     }
 
     /**
@@ -39,11 +51,23 @@ class BookController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'author' => 'required|string|max:255',
+            'category' => 'required|string|max:255',
+            'published_year' => 'required|intege',
+            'price' => 'required|numeric|min:0',
+            'quantity' => 'required|integer|min:0',
+        ]);
+
         $book = Book::findOrFail($id);
 
-        $book->update($request->all());
+        $book->update($validated);
 
-        return response()->json($book);
+        return response()->json([
+            'message' => 'Book updated successfully',
+            'data' => $book,
+        ]);
     }
 
     /**
